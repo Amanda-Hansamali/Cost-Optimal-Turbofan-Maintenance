@@ -42,7 +42,7 @@ not an artifact of one particular choice of dollar figures.
 
 **NASA C-MAPSS Turbofan Engine Degradation Simulation** (Saxena & Goebel, 2008), via the NASA Ames
 Prognostics Data Repository. This is a high-fidelity, physics-based thermodynamic simulation of a
-commercial turbofan — not a toy synthetic dataset — explicitly built by NASA for exactly this kind of
+commercial turbofan, not a toy synthetic dataset; explicitly built by NASA for exactly this kind of
 prognostics research. It ships four sub-experiments that factorially vary the number of operating
 conditions (1 vs. 6) and fault modes (1 vs. 2):
 
@@ -55,7 +55,7 @@ conditions (1 vs. 6) and fault modes (1 vs. 2):
 
 Each row is one engine-operating-cycle: 3 operational settings + 21 sensor channels. Training
 trajectories run engines to failure; test trajectories are truncated strictly before failure, with the
-ground-truth RUL at truncation supplied separately — mirroring a real fleet where you must forecast from
+ground-truth RUL at truncation supplied separately, mirroring a real fleet where you must forecast from
 whatever sensor history exists *today*.
 
 ### Getting the data
@@ -166,8 +166,8 @@ re-running anything.
 
 - **Cost-ratio sensitivity analysis, not a single dollar-figure claim.** The exact $15k/$150k/$300 figures
   are illustrative, industry-plausible placeholders, not sourced from one specific airline's cost
-  accounting. The defensible claim is the qualitative one — the sensor-driven policy beats fixed-interval
-  scheduling across a wide range of plausible cost-asymmetry assumptions — which Section 7's sweep
+  accounting. The defensible claim is the qualitative one; the sensor-driven policy beats fixed-interval
+  scheduling across a wide range of plausible cost-asymmetry assumptions, which Section 7's sweep
   verifies directly rather than asserting.
 
 ---
