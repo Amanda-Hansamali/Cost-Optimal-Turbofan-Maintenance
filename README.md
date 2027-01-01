@@ -86,8 +86,8 @@ This tries a GitHub mirror of the canonical NASA files first, falling back to th
 │   ├── survival.py                 # survival-analysis utilities
 │   └── cost_model.py               # asymmetric cost model, control-limit policy, sweeps
 ├── notebooks/
-│   └── rul_predictive_maintenance.ipynb   # the full, executed analysis (start here)
-└── figures/                        # exported plots (also embedded in the notebook)
+    └── rul_predictive_maintenance.ipynb   # the full, executed analysis (start here)
+
 ```
 
 `src/` is deliberately separated from the notebook: every function is independently testable,
@@ -179,18 +179,8 @@ re-running anything.
 - The Cox Proportional Hazards model is demonstrated on FD001 only, with a hand-selected low-collinearity
   feature subset for convergence; a production system would extend to FD002/FD004 and relax the
   proportional-hazards assumption with a Random Survival Forest or a deep survival model.
-- CQR's coverage guarantee is marginal and relies on calibration/test exchangeability. Empirically, FD001
-  hits the 90% target almost exactly, FD002/FD003 are within a few points, but FD004 under-covers (81%).
-  Plausible causes (documented in the notebook rather than glossed over): a small calibration-set size and
-  a mismatch between the calibration sampling pattern (all cycles of held-out engines) and the official
-  test task's sampling pattern (one truncated snapshot per engine). A production deployment would
-  recalibrate to match the deployment sampling pattern and monitor realized coverage online.
-- The official-test-set RMSE numbers in Section 3 are computed on the **capped** RUL scale, which
-  compresses the apparent FD001/FD003-vs-FD002/FD004 difficulty gap relative to papers reporting uncapped
-  RMSE (only 22-27% of FD002/FD004 test engines have true RUL above the cap). The PHM08 score, which is
-  not capped, shows the expected larger gap and is the more trustworthy difficulty signal.
 
-## Natural extensions
+## Future Extensions
 
 - Fleet-level maintenance scheduling under shared maintenance-bay capacity constraints.
 - End-to-end decision-focused learning: directly optimize a differentiable proxy for dollar cost instead
