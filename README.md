@@ -115,22 +115,22 @@ re-running anything.
 
 ## Notebook contents
 
-0. **Setup** — imports, reusable `src/` modules.
-1. **Data loading & EDA** — lifetime distributions, raw sensor trajectories, identification of
+0. **Setup** - imports, reusable `src/` modules.
+1. **Data loading & EDA** - lifetime distributions, raw sensor trajectories, identification of
    near-constant (uninformative) sensors.
-2. **Feature engineering** — regime clustering + conditional normalization, rolling mean/std/slope
+2. **Feature engineering** - regime clustering + conditional normalization, rolling mean/std/slope
    features, sanity checks.
-3. **Point RUL regression** — LightGBM vs. linear and naive baselines, engine-level cross-validation,
+3. **Point RUL regression** - LightGBM vs. linear and naive baselines, engine-level cross-validation,
    RMSE + PHM08 score, official held-out test set evaluation.
-4. **Uncertainty quantification** — quantile regression + Conformalized Quantile Regression, empirical
+4. **Uncertainty quantification** - quantile regression + Conformalized Quantile Regression, empirical
    coverage validation across all four subsets, visualized calibrated intervals.
-5. **Survival-analysis reframing** — Cox Proportional Hazards on time-varying covariates, concordance
+5. **Survival-analysis reframing** - Cox Proportional Hazards on time-varying covariates, concordance
    index vs. the regression model, individual engine survival curves / failure-probability-by-horizon.
-6. **Economic decision layer (cost model)** — the asymmetric planned-vs-failure cost function and the
+6. **Economic decision layer (cost model)** - the asymmetric planned-vs-failure cost function and the
    single-snapshot control-limit maintenance policy derived from it.
-7. **Cost-optimal threshold sweep & policy comparison** — the headline result: learned policy vs.
+7. **Cost-optimal threshold sweep & policy comparison** - the headline result: learned policy vs.
    fixed-interval baseline vs. oracle, plus a robustness check across cost-ratio assumptions.
-8. **Conclusions, limitations, and extensions** — stated honestly, including what would need real
+8. **Conclusions, limitations, and extensions** - stated honestly, including what would need real
    operator cost data and further modeling work before this would be production-ready.
 
 ---
@@ -138,7 +138,7 @@ re-running anything.
 ## Key methodological choices (and why)
 
 - **Piecewise-linear RUL target (capped at 125 cycles).** Early in an engine's life, sensors look nearly
-  identical whether 200 or 130 cycles of life remain — the true uncapped target is not learnable from
+  identical whether 200 or 130 cycles of life remain - the true uncapped target is not learnable from
   current sensor state alone. Capping converts the unlearnable early-life regime into a flat target,
   stabilizing training and matching the operationally relevant regime (nobody schedules maintenance 200
   cycles out). This is a standard, literature-established convention (Heimes, 2008), not an ad hoc choice.
@@ -151,10 +151,10 @@ re-running anything.
 - **Conformalized Quantile Regression, not raw quantile regression.** Quantile regression models alone
   have no guarantee their empirical coverage matches their nominal target. CQR (Romano, Patterson &
   Candès, 2019) adds a calibration step on held-out data that provably fixes this, regardless of whether
-  the underlying model is well-calibrated — essential before handing an interval to a human scheduler.
+  the underlying model is well-calibrated - essential before handing an interval to a human scheduler.
 
 - **Single-snapshot control-limit policy, not a simulated trajectory walk.** C-MAPSS test trajectories
-  are *deliberately* truncated before failure — you only ever get one forecast per engine (made "as of
+  are *deliberately* truncated before failure; you only ever get one forecast per engine (made "as of
   today"). The policy therefore projects forward from that one forecast
   (`action_cycle = cycle_now + max(predicted_RUL - τ, 0)`) rather than trying to simulate "wait and watch
   the trajectory cross a threshold," which is a decision silently unavailable for most engines given the
