@@ -1,7 +1,7 @@
 # **Decision-Theoretic Prognostics for Turbofan Engines: Conformalized Uncertainty, Censor-Aware Survival Modeling, and Cost-Optimal Control-Limit Maintenance**
 
 
-**Remaining Useful Life estimation, calibrated uncertainty, survival analysis, and an economic maintenance-decision layer on NASA C-MAPSS.**
+**Remaining Useful Life(RUL) estimation, calibrated uncertainty, survival analysis, and an economic maintenance-decision layer on NASA C-MAPSS.**
 
 ---
 
