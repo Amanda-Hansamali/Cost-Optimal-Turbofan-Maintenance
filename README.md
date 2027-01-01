@@ -3,10 +3,42 @@
 
 **Remaining Useful Life(RUL) estimation, calibrated uncertainty, survival analysis, and an economic maintenance-decision layer on NASA C-MAPSS.**
 
+![Project Figure](figures/figure.png)
+
 ---
 
 
 A Decision-Focused Evaluation on NASA C-MAPSS Under Truncated Observation and Asymmetric Fleet Economics
+
+## System Architecture
+
+The following diagram illustrates the complete end-to-end
+architecture of the proposed predictive maintenance framework.
+
+```mermaid
+flowchart TD
+    A["NASA C-MAPSS Dataset<br/>FD001 · FD002 · FD003 · FD004"]
+    B["Data Loading & EDA<br/>3 operating settings + 21 sensors"]
+    C["Feature Engineering<br/>Regime clustering · Normalization<br/>Rolling mean · STD · Slope"]
+    D["RUL Target Construction<br/>Piecewise-linear · 125-cycle cap"]
+
+    A --> B --> C --> D
+
+    D --> E["LightGBM RUL Regression<br/>Linear & naive baselines<br/>RMSE · PHM08"]
+    D --> F["Quantile Regression<br/>5th · 50th · 95th percentiles"]
+    F --> G["Conformalized Quantile Regression<br/>CQR calibration · 90% target coverage"]
+    D --> H["Survival Analysis<br/>Cox Proportional Hazards<br/>Right-censoring · C-index"]
+
+    E --> I["Decision Intelligence Layer"]
+    G --> I
+    H --> I
+
+    I --> J["Asymmetric Maintenance Cost Model<br/>Planned removal vs. in-service failure"]
+    J --> K["Control-Limit Policy<br/>Optimal safety margin τ*"]
+    K --> L["Threshold Sweep & Sensitivity Analysis"]
+    L --> M["Policy Evaluation<br/>Learned vs Fixed Interval vs Oracle"]
+
+    M --> N["Economic Outcome<br/>~36% lower expected cost per engine<br/>Same 0% failure rate on FD001"]
 
 ## Why this project is different from a standard C-MAPSS regression exercise
 
